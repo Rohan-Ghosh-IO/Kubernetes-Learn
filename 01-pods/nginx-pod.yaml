@@ -1,0 +1,21 @@
+# Kubernetes API version
+apiVersion: v1
+
+# Resource type
+kind: Pod
+
+metadata:
+  name: nginx
+  namespace: nginx
+
+  # Labels identify and organize Pods
+  labels:
+    run: nginx
+
+spec:
+  containers:
+    - name: nginx
+      image: nginx
+      imagePullPolicy: Always
+      ports:
+        - containerPort: 80

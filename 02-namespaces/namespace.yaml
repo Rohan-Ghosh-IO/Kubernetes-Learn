@@ -1,0 +1,9 @@
+# Kubernetes API version
+apiVersion: v1
+
+# Resource type
+kind: Namespace
+
+metadata:
+  # Namespace name
+  name: nginx
