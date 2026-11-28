@@ -1,0 +1,31 @@
+# Kubernetes Deployment API version
+apiVersion: apps/v1
+
+# Resource type
+kind: Deployment
+
+metadata:
+  name: nginx-deployment
+  namespace: nginx
+
+spec:
+  # Maintain two identical Pods
+  replicas: 2
+
+  # Select Pods with app=nginx label
+  selector:
+    matchLabels:
+      app: nginx
+
+  # Pod creation template
+  template:
+    metadata:
+      labels:
+        app: nginx
+
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:latest
+          ports:
+            - containerPort: 80
