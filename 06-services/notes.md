@@ -1,4 +1,4 @@
-# 06 - Kubernetes Services
+cat backend/prisma/schema.prisma# 06 - Kubernetes Services
 
 ## 1. What We Did
 
