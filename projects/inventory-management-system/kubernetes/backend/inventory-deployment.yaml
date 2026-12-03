@@ -1,0 +1,62 @@
+# Inventory Service Deployment and internal Service
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inventory-service
+  namespace: inventory-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: inventory-service
+  template:
+    metadata:
+      labels:
+        app: inventory-service
+    spec:
+      containers:
+        - name: inventory-service
+          image: inventory-service:dev
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5002
+          # Shared configuration and secure credentials
+          envFrom:
+            - configMapRef:
+                name: app-config
+            - secretRef:
+                name: app-secrets
+          # Checks API and database readiness
+          readinessProbe:
+            httpGet:
+              path: /api/v1/readiness
+              port: 5002
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 5002
+            initialDelaySeconds: 30
+            periodSeconds: 15
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+---
+# Internal endpoint used by frontend and other services
+apiVersion: v1
+kind: Service
+metadata:
+  name: inventory-service
+  namespace: inventory-system
+spec:
+  type: ClusterIP
+  selector:
+    app: inventory-service
+  ports:
+    - port: 5002
+      targetPort: 5002
