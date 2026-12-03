@@ -1,0 +1,23 @@
+
+# Service exposes the Nginx Pods inside/outside the cluster
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: nginx-service
+  namespace: nginx
+
+spec:
+  # Select Pods belonging to the Nginx Deployment
+  selector:
+    app: nginx
+
+  # Expose the application through a NodePort
+  type: NodePort
+
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80        # Service port
+      targetPort: 80  # Container port
+      nodePort: 30080 # Node's external port
