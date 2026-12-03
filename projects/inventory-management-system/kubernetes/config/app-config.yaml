@@ -1,0 +1,19 @@
+# Application configuration shared by backend services
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: inventory-system
+data:
+  # Application environment
+  NODE_ENV: "production"
+
+  # Backend service ports
+  PORT_AUTH: "5001"
+  PORT_INVENTORY: "5002"
+
+  # JWT token validity
+  JWT_EXPIRES_IN: "7d"
+
+  # Frontend URL allowed to communicate with backend
+  FRONTEND_URL: "http://localhost"
