@@ -1,0 +1,54 @@
+
+# API version used to create a PersistentVolume resource
+apiVersion: v1
+
+# Kubernetes resource type
+kind: PersistentVolume
+
+metadata:
+  # Unique name of this PersistentVolume in the cluster
+  name: my-local-pv
+
+  # Labels help identify and select Kubernetes resources
+  labels:
+    app: local
+
+spec:
+  # Total storage capacity provided by this PersistentVolume
+  capacity:
+    storage: 1Gi
+
+  # Defines how the volume stores data
+  # Filesystem means the volume is mounted as a filesystem
+  volumeMode: Filesystem
+
+  # Defines how the volume can be mounted by Pods
+  # ReadWriteOnce means read-write mounting by one node at a time
+  accessModes:
+    - ReadWriteOnce
+
+  # What happens to the volume after its PVC is deleted
+  # Retain means preserve the underlying storage for manual recovery
+  persistentVolumeReclaimPolicy: Retain
+
+  # StorageClass name used to match this PV with a PVC
+  storageClassName: local-storage
+
+  # HostPath volume configuration
+  # Specifies a directory on the Kubernetes node's filesystem
+  hostPath:
+    path: /mnt/data
+
+  # # Additional mount options for supported volume types
+  # mountOptions:
+  #   - hard
+  #   - nfsvers=4.1
+
+  # NFS volume configuration
+  # Specifies the directory exported by the NFS server
+  # nfs:
+  #   path: /tmp
+
+  #   # IP address or hostname of the NFS server
+  #   server: 172.17.0.2
+
