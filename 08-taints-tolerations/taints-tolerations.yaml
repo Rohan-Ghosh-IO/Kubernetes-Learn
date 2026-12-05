@@ -1,0 +1,25 @@
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: database-demo
+  labels:
+    app: database-demo
+
+spec:
+  # Target Worker 2 specifically
+  nodeSelector:
+    kubernetes.io/hostname: tws-cluster-worker2
+
+  # Allow this Pod to tolerate the node's taint
+  tolerations:
+    - key: "workload"
+      operator: "Equal"
+      value: "database"
+      effect: "NoSchedule"
+
+  containers:
+    - name: nginx
+      image: nginx:1.27
+      ports:
+        - containerPort: 80
