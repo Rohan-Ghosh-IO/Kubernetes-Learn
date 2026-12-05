@@ -1,0 +1,25 @@
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: annotation-demo
+  namespace: default
+
+  # Labels identify and help select Kubernetes objects.
+  labels:
+    app: annotation-demo
+    environment: learning
+
+  # Annotations store additional metadata.
+  annotations:
+    description: "Demo Pod to understand Kubernetes annotations"
+    maintainer: "backend-team"
+    version: "1.0.0"
+    documentation: "https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/"
+
+spec:
+  containers:
+    - name: nginx
+      image: nginx:1.27
+      ports:
+        - containerPort: 80
